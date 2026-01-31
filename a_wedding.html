@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imperial | Elite Luxury Events</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --deep-purple: #1a0631;
+            --royal-purple: #2a0a4d;
+            --gold-gradient: linear-gradient(135deg, #d4a373 0%, #f4e8d1 50%, #b8860b 100%);
+            --text-gold: #d4a373;
+        }
+
+        /* GILL SANS APPLIED GLOBALLY */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: #0b0214; 
+            color: #fff; 
+            font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif; 
+            overflow-x: hidden; 
+        }
+
+        /* --- HEADER --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 25px 6%; background: rgba(26, 6, 49, 0.95);
+            backdrop-filter: blur(15px); position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(212, 163, 115, 0.2);
+        }
+        .logo h1 { 
+            font-family: 'Cinzel Decorative', cursive; font-size: 28px; 
+            background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            letter-spacing: 3px;
+        }
+        nav ul { display: flex; list-style: none; gap: 30px; }
+        nav ul li a { text-decoration: none; color: #fff; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; transition: 0.3s; }
+        nav ul li a:hover { color: var(--text-gold); }
+
+        /* --- HERO --- */
+        .hero {
+            height: 80vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            background: linear-gradient(rgba(11, 2, 20, 0.6), rgba(11, 2, 20, 0.6)), 
+                        url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1600');
+            background-size: cover; background-position: center; text-align: center;
+        }
+        .hero h2 { font-family: 'Cinzel Decorative', cursive; font-size: clamp(40px, 8vw, 80px); background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px; }
+        .hero p { font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; color: #ddd; letter-spacing: 3px; }
+
+        /* --- ZIG-ZAG SECTIONS --- */
+        .service-section { padding: 80px 8%; }
+        .service-block { display: flex; align-items: center; margin-bottom: 120px; gap: 40px; }
+        .service-block:nth-child(even) { flex-direction: row-reverse; }
+
+        .img-wrap { flex: 1.2; position: relative; }
+        .img-wrap img { 
+            width: 100%; height: 500px; object-fit: cover; border-radius: 8px;
+            border: 1px solid rgba(212, 163, 115, 0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .content-wrap { 
+            flex: 1; background: var(--royal-purple); padding: 50px; 
+            border: 1px solid rgba(212, 163, 115, 0.2); box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+        /* Overlap Effect */
+        .service-block:nth-child(odd) .content-wrap { margin-left: -80px; }
+        .service-block:nth-child(even) .content-wrap { margin-right: -80px; }
+
+        .content-wrap span { color: var(--text-gold); font-size: 12px; letter-spacing: 3px; text-transform: uppercase; display: block; margin-bottom: 15px; }
+        .content-wrap h3 { font-family: 'Cinzel Decorative', cursive; font-size: 30px; margin-bottom: 20px; color: #fff; }
+        .content-wrap p { color: #ccc; font-size: 15px; line-height: 1.8; margin-bottom: 25px; }
+        .premium-btn { display: inline-block; padding: 12px 30px; border: 1px solid var(--text-gold); color: var(--text-gold); text-decoration: none; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; transition: 0.4s; }
+        .premium-btn:hover { background: var(--gold-gradient); color: #000; font-weight: 600; }
+
+        /* --- LUXURY FOOTER FIX --- */
+        .footer-section { 
+            background: #080110; padding: 80px 8% 40px; 
+            border-top: 1px solid rgba(212, 163, 115, 0.2); margin-top: 50px;
+        }
+        .footer-content { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.2fr; gap: 40px; }
+        
+        .footer-link-heading { 
+            font-family: 'Cinzel Decorative', cursive; color: var(--text-gold); 
+            font-size: 18px; margin-bottom: 25px; letter-spacing: 2px;
+        }
+        .footer-link-content ul { list-style: none; }
+        .footer-link-content ul li { margin-bottom: 12px; }
+        .footer-link-content ul li a { color: #888; text-decoration: none; font-size: 14px; transition: 0.3s; }
+        .footer-link-content ul li a:hover { color: #fff; padding-left: 5px; }
+
+        .footer-contact-list ul { list-style: none; }
+
+        .footer-contact-list ul li { display: flex; gap: 12px; color: #888; font-size: 14px; margin-bottom: 15px; align-items: center; }
+        .footer-contact-list i { color: var(--text-gold); width: 20px; }
+
+        .footer-copyright { 
+            margin-top: 60px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.05);
+            display: flex; justify-content: space-between; font-size: 12px; color: #555;
+        }
+
+        @media (max-width: 992px) {
+            .service-block, .service-block:nth-child(even) { flex-direction: column; text-align: center; }
+            .content-wrap { margin: -60px 20px 0 !important; }
+            .footer-content { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo"><h1>IMPERIAL</h1></div>
+        <nav>
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">Services</a></li>
+                <li><a href="#">Portfolio</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <p>THE ART OF CELEBRATION</p>
+        <h2>Wedding</h2>
+    </section>
+
+    <section class="service-section">
+        <div class="service-block">
+            <div class="img-wrap">
+                <img src="https://img.freepik.com/free-photo/hands-indian-bride-groom-intertwined-together-making-authentic-wedding-ritual_8353-10047.jpg?semt=ais_hybrid&w=740&q=80" alt="Traditional">
+            </div>
+            <div class="content-wrap">
+                <span>Eternal Elegance</span>
+                <h3>Traditional Weddings</h3>
+                <p>A traditional wedding is a beautiful celebration of culture, rituals, and timeless love. From sacred ceremonies and age-old customs to vibrant décor and soulful music, every detail reflects the rich heritage passed down through generations. The warmth of family, the blessings of elders, and the joy of togetherness create moments that are deeply meaningful and unforgettable. With elegant traditions, authentic rituals, and graceful celebrations, a traditional wedding is not just an event — it is a legacy of love and culture brought to life..</p>
+                <a href="#" class="premium-btn">Inquire Now</a>
+            </div>
+        </div>
+
+        <div class="service-block">
+            <div class="img-wrap">
+                <img src="https://png.pngtree.com/thumb_back/fh260/background/20250513/pngtree-lavender-and-purple-floral-beach-wedding-setup-with-stunning-coastal-view-image_17293132.jpg" alt="Destination">
+            </div>
+            <div class="content-wrap">
+                <span>Exotic Locations</span>
+                <h3>Destination Weddings</h3>
+                <p>A destination wedding is the perfect blend of romance, travel, and unforgettable celebration. Set against breathtaking locations like serene beaches, royal palaces, or scenic hilltops, every moment feels magical and exclusive. From personalized décor and intimate ceremonies to luxury hospitality and curated experiences for guests, a destination wedding turns your special day into a once-in-a-lifetime journey. It’s not just a wedding — it’s a beautiful escape where love meets luxury.</p>
+                <a href="#" class="premium-btn">Explore Venues</a>
+            </div>
+        </div>
+
+        <div class="service-block">
+            <div class="img-wrap">
+                <img src="https://www.elegantweddinginvites.com/wedding-blog/wp-content/uploads/2023/04/Blue-Purple-Wedding-Lighting-@bridalguide.jpg" alt="Thematic">
+            </div>
+            <div class="content-wrap">
+                <span>Creative Concepts</span>
+                <h3>Thematic Celebrations</h3>
+                <p>A theme wedding is a creative expression of your love story, designed to reflect your unique style and personality. From elegant color palettes and customized décor to coordinated outfits, lighting, and music, every element follows a carefully curated theme. Whether it’s royal, vintage, floral, boho, or modern luxury, a theme wedding transforms your celebration into a visually stunning and unforgettable experience where every detail tells a story.</p>
+                <a href="#" class="premium-btn">View Themes</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-section">
+        <div class="footer-content">
+            <div class="footer-about">
+                <div class="logo"><h1 style="font-size: 24px;">IMPERIAL</h1></div>
+                <p style="color:#666; font-size:14px; margin-top:15px; line-height:1.6;">Creating unforgettable experiences with elegance and precision since 2010.</p>
+                <div style="margin-top:20px; display:flex; gap:15px; color:var(--text-gold);">
+                    <i class="fab fa-instagram"></i><i class="fab fa-facebook"></i><i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+            <div class="footer-link">
+                <div class="footer-link-heading">Quick Links</div>
+                <div class="footer-link-content">
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Portfolio</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-link">
+                <div class="footer-link-heading">Services</div>
+                <div class="footer-link-content">
+                    <ul>
+                        <li><a href="#">Weddings</a></li>
+                        <li><a href="#">Corporate</a></li>
+                        <li><a href="#">Thematic</a></li>
+                        <li><a href="#">Concierge</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-contact">
+                <div class="footer-link-heading">Contact Us</div>
+                <div class="footer-contact-list">
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Luxury Ave, City</li>
+                        <li><i class="fas fa-phone-alt"></i> +91-9372827071</li>
+                        <li><i class="fas fa-envelope"></i> mhaskeshivam1@gmail.com</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 Imperial Events. All rights reserved.</p>
+            <p>Privacy Policy | Terms</p>
+        </div>
+    </footer>
+
+</body>
+</html>
